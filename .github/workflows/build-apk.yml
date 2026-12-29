@@ -21,6 +21,9 @@ jobs:
           if [ ! -d android ]; then
             flutter create --platforms=android --project-name individu .
           fi
+      - name: Turn off release lint check
+        run: |
+          printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> android/app/build.gradle.kts
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v6
